@@ -42,6 +42,7 @@ namespace tmkoc.claw
             Instance = this;
             winPanel.gameObject.SetActive(false);
             losePanel.gameObject.SetActive(false);
+            PlayschoolCommon.Instance.SpawnplayschoolWinLosePanel();
         }
         private void Start()
         {
@@ -59,16 +60,18 @@ namespace tmkoc.claw
         // Public API
         public void ShowWin()
         {
-            winImage.sprite = GameManager.Instance.LevelManager.CurrentLevelData.WinSprite;
-            Show(winPanel, () => GameManager.Instance.LevelManager.LoadNextLevel());
-            RotateRaysLoop(winRaysT, 8f, true);
+            /* winImage.sprite = GameManager.Instance.LevelManager.CurrentLevelData.WinSprite;
+             Show(winPanel, () => GameManager.Instance.LevelManager.LoadNextLevel());
+             RotateRaysLoop(winRaysT, 8f, true);*/
+            WinLosePanelScript.Instance.ShowNextLevelPopUp(() => GameManager.Instance.LevelManager.LoadNextLevel());
         }
 
         public void ShowLose()
         {
-            loseImage.sprite = GameManager.Instance.LevelManager.CurrentLevelData.LoseSprite;
-            Show(losePanel, () => GameManager.Instance.LevelManager.RetryLevel());
-            RotateRaysLoop(loseRaysT, 8f, false);
+            /* loseImage.sprite = GameManager.Instance.LevelManager.CurrentLevelData.LoseSprite;
+             Show(losePanel, () => GameManager.Instance.LevelManager.RetryLevel());
+             RotateRaysLoop(loseRaysT, 8f, false);*/
+            WinLosePanelScript.Instance.ShowRetryPopUp(() => GameManager.Instance.LevelManager.RetryLevel());
         }
 
         private void Show(RectTransform panel, Action onHidden)
